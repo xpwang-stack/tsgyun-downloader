@@ -13,6 +13,7 @@ jobs:
           mkdir -p android_proj
           unzip -o android.zip -d android_proj
           printf "android.useAndroidX=true\nandroid.nonTransitiveRClass=true\norg.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8\n" > android_proj/gradle.properties
+          sed -i 's/PdfRenderer.PAGE_RENDER_MODE_FOR_DISPLAY/PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY/g' android_proj/app/src/main/java/com/papercloud/tsgyun/PdfReaderActivity.kt
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
