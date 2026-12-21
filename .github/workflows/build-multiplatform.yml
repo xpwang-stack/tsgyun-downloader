@@ -12,6 +12,7 @@ jobs:
           curl -fSL -o android.zip "https://github.com/xpwang-stack/tsgyun-downloader/releases/download/v1.1.15/tsgyun-android-source-v1.1.15.zip"
           mkdir -p android_proj
           unzip -o android.zip -d android_proj
+          printf "android.useAndroidX=true\nandroid.nonTransitiveRClass=true\norg.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8\n" > android_proj/gradle.properties
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
