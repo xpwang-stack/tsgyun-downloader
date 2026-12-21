@@ -40,9 +40,9 @@ jobs:
   build-macos:
     runs-on: macos-latest
     steps:
-      - name: Download macOS source zip v1.1.19
+      - name: Download macOS source zip v1.1.20
         run: |
-          curl -fSL -o macos.zip "https://github.com/xpwang-stack/tsgyun-downloader/releases/download/v1.1.15/tsgyun-macos-source-v1.1.19.zip"
+          curl -fSL -o macos.zip "https://github.com/xpwang-stack/tsgyun-downloader/releases/download/v1.1.19/tsgyun-macos-source-v1.1.20.zip"
           mkdir -p macos_proj
           unzip -o macos.zip -d macos_proj
 
@@ -67,7 +67,11 @@ jobs:
           python -m pip install --upgrade pip
           pip install pyinstaller playwright python-dotenv pymupdf requests
 
-      - name: Build macOS .app and .dmg installer
+      - name: macOS import smoke test
+        working-directory: macos_proj
+        run: python -c "import app, batch_search, login, local_model_setup, updater; print('macOS import OK!')"
+
+      - name: Build, ad-hoc sign, and pack macOS DMG
         working-directory: macos_proj
         run: |
           pyinstaller --noconfirm --windowed --name "TsgyunDownloader" \
@@ -76,12 +80,13 @@ jobs:
             --add-data "version.json:." \
             --add-data "app_icon.png:." \
             app.py
+          codesign --force --deep --sign - "dist/TsgyunDownloader.app"
           mkdir -p dmg_stage
           cp -R "dist/TsgyunDownloader.app" dmg_stage/
           ln -s /Applications dmg_stage/Applications
-          hdiutil create -volname "TsgyunDownloader" -srcfolder dmg_stage -ov -format UDZO ../TsgyunDownloader-v1.1.19.dmg
+          hdiutil create -volname "TsgyunDownloader" -srcfolder dmg_stage -ov -format UDZO ../TsgyunDownloader-v1.1.20.dmg
 
       - uses: actions/upload-artifact@v4
         with:
           name: tsgyun-macos-dmg
-          path: TsgyunDownloader-v1.1.19.dmg
+          path: TsgyunDownloader-v1.1.20.dmg
