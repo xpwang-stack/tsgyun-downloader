@@ -9,7 +9,7 @@ jobs:
     steps:
       - name: Download Android source zip from v1.1.15 release
         run: |
-          curl -fSL -o android.zip "https://github.com/xpwang-stack/tsgyun-downloader/releases/download/v1.1.15/tsgyun-android-source-v1.1.15.zip"
+          curl -fSL -o android.zip "https://github.com/xpwang-stack/tsgyun-downloader/releases/download/v1.1.15/tsgyun-android-source-v1.1.16.zip"
           mkdir -p android_proj
           unzip -o android.zip -d android_proj
           printf "android.useAndroidX=true\nandroid.nonTransitiveRClass=true\norg.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8\n" > android_proj/gradle.properties
@@ -31,11 +31,11 @@ jobs:
 
       - name: Rename and upload APK artifact
         run: |
-          cp android_proj/app/build/outputs/apk/debug/app-debug.apk tsgyun-android-v1.1.15.apk
+          cp android_proj/app/build/outputs/apk/debug/app-debug.apk tsgyun-android-v1.1.16.apk
       - uses: actions/upload-artifact@v4
         with:
           name: tsgyun-android-apk
-          path: tsgyun-android-v1.1.15.apk
+          path: tsgyun-android-v1.1.16.apk
 
   build-macos:
     runs-on: macos-latest
