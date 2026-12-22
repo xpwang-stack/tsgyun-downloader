@@ -40,9 +40,9 @@ jobs:
   build-macos:
     runs-on: macos-latest
     steps:
-      - name: Download macOS source zip v1.1.20
+      - name: Download macOS source zip v1.1.21
         run: |
-          curl -fSL -o macos.zip "https://github.com/xpwang-stack/tsgyun-downloader/releases/download/v1.1.19/tsgyun-macos-source-v1.1.20.zip"
+          curl -fSL -o macos.zip "https://github.com/xpwang-stack/tsgyun-downloader/releases/download/v1.1.21/tsgyun-macos-source-v1.1.21.zip"
           mkdir -p macos_proj
           unzip -o macos.zip -d macos_proj
 
@@ -84,9 +84,9 @@ jobs:
           mkdir -p dmg_stage
           cp -R "dist/TsgyunDownloader.app" dmg_stage/
           ln -s /Applications dmg_stage/Applications
-          hdiutil create -volname "TsgyunDownloader" -srcfolder dmg_stage -ov -format UDZO ../TsgyunDownloader-v1.1.20.dmg
+          hdiutil create -volname "TsgyunDownloader" -srcfolder dmg_stage -ov -format UDZO ../TsgyunDownloader-v1.1.21.dmg
 
       - uses: actions/upload-artifact@v4
         with:
           name: tsgyun-macos-dmg
-          path: TsgyunDownloader-v1.1.20.dmg
+          path: TsgyunDownloader-v1.1.21.dmg
